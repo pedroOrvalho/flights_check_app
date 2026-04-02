@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+	--color-background: var(--background);
+	--color-surface: var(--surface);
+	--color-surface-muted: var(--surface-muted);
+	--color-panel: var(--panel-elevated);
+	--color-foreground: var(--foreground);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--shadow-soft: var(--shadow-soft);
+	--shadow-strong: var(--shadow-strong);
+	--radius-xl: var(--radius-xl);
+	--radius-lg: var(--radius-lg);
+	--radius-md: var(--radius-md);
+	--font-sans: var(--font-sans);
+	--font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+	--font-sans:
+		"Avenir Next", "Segoe UI", "Helvetica Neue", "Noto Sans", sans-serif;
+	--font-mono:
+		"SFMono-Regular", "SF Mono", "Consolas", "Liberation Mono", monospace;
+	--background: #f4f7fb;
+	--surface: #ffffff;
+	--surface-muted: #e8eef6;
+	--panel-elevated: rgba(255, 255, 255, 0.84);
+	--foreground: #162033;
+	--muted-foreground: #5a6781;
+	--border: rgba(103, 123, 160, 0.24);
+	--input: #ffffff;
+	--primary: #2256d8;
+	--primary-hover: #1b43af;
+	--primary-foreground: #f8fbff;
+	--accent: #14b8a6;
+	--accent-foreground: #082825;
+	--ring: rgba(34, 86, 216, 0.2);
+	--destructive: #d24b4b;
+	--destructive-foreground: #fff7f7;
+	--secondary: #e9eef7;
+	--secondary-foreground: #162033;
+	--popover: #ffffff;
+	--popover-foreground: #162033;
+	--shadow-soft: 0 18px 48px rgba(18, 31, 59, 0.08);
+	--shadow-strong: 0 28px 90px rgba(18, 31, 59, 0.16);
+	--radius-xl: 1.75rem;
+	--radius-lg: 1.15rem;
+	--radius-md: 0.9rem;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.dark {
+	--background: #08111f;
+	--surface: #0f1a2d;
+	--surface-muted: #152238;
+	--panel-elevated: rgba(15, 26, 45, 0.82);
+	--foreground: #ebf2ff;
+	--muted-foreground: #95a7c8;
+	--border: rgba(151, 175, 219, 0.2);
+	--input: #122037;
+	--primary: #79a7ff;
+	--primary-hover: #9abcfb;
+	--primary-foreground: #07101e;
+	--accent: #49d1c0;
+	--accent-foreground: #051c19;
+	--ring: rgba(121, 167, 255, 0.28);
+	--destructive: #ff7d7d;
+	--destructive-foreground: #2f0d0d;
+	--secondary: #13233d;
+	--secondary-foreground: #ebf2ff;
+	--popover: #102039;
+	--popover-foreground: #ebf2ff;
+	--shadow-soft: 0 18px 54px rgba(1, 6, 16, 0.34);
+	--shadow-strong: 0 32px 120px rgba(1, 6, 16, 0.5);
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	html {
+		color-scheme: light;
+		scroll-behavior: smooth;
+	}
+
+	html.dark {
+		color-scheme: dark;
+	}
+
+	body {
+		background:
+			radial-gradient(circle at top left, rgba(20, 184, 166, 0.14), transparent 24%),
+			radial-gradient(circle at top right, rgba(34, 86, 216, 0.18), transparent 30%),
+			linear-gradient(180deg, color-mix(in srgb, var(--background) 88%, white 12%) 0%, var(--background) 52%, color-mix(in srgb, var(--background) 90%, black 10%) 100%);
+		color: var(--foreground);
+		font-family: var(--font-sans);
+		transition:
+			background-color 180ms ease,
+			color 180ms ease;
+	}
+
+	a,
+	button,
+	input,
+	select {
+		transition:
+			color 160ms ease,
+			background-color 160ms ease,
+			border-color 160ms ease,
+			box-shadow 160ms ease,
+			transform 160ms ease;
+	}
+
+	::selection {
+		background: color-mix(in srgb, var(--primary) 24%, transparent);
+	}
+
+	input,
+	select {
+		color: var(--foreground);
+	}
+
+	select option {
+		background: var(--surface);
+		color: var(--foreground);
+	}
+
+	input::placeholder {
+		color: var(--muted-foreground);
+	}
+}
+
+@layer utilities {
+	.section-shell {
+		background: color-mix(in srgb, var(--panel-elevated) 84%, transparent);
+		border: 1px solid var(--border);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.form-field {
+		@apply h-12 rounded-[1rem] border border-border bg-surface px-4 text-foreground outline-none;
+		box-shadow: none;
+	}
+
+	.form-field:focus {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 4px var(--ring);
+	}
+
+	.info-chip {
+		@apply rounded-full border border-border bg-surface/80 px-4 py-2 text-sm text-muted-foreground;
+	}
+
+	.grid-fade {
+		background-image:
+			linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
+			linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
+		background-size: 52px 52px;
+		mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.88), transparent);
+	}
+
+	.route-line {
+		background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 62%, white 8%) 45%, transparent 100%);
+	}
 }
