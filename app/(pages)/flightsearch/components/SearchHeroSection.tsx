@@ -53,7 +53,7 @@ export function SearchHeroSection({
 					</Link>
 				</div>
 
-				<form className="grid gap-4 rounded-[1.7rem] border border-border bg-surface/80 p-4 shadow-soft md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.1fr_0.95fr_0.78fr_0.9fr_0.9fr_0.7fr_auto] xl:items-end">
+				<form className="grid gap-4 rounded-[1.7rem] border border-border bg-surface/80 p-4 shadow-soft md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[1.1fr_0.95fr_0.78fr_0.9fr_0.9fr_0.7fr_minmax(10rem,auto)] 2xl:items-end">
 					<label className="flex flex-col gap-2 text-sm">
 						<span className="font-medium text-muted-foreground">Airport</span>
 						<select name="airport" defaultValue={airport} className="form-field ring-0">
@@ -124,7 +124,7 @@ export function SearchHeroSection({
 
 					<button
 						type="submit"
-						className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-soft hover:bg-primary-hover md:col-span-2 lg:col-span-3 xl:col-span-1"
+						className="inline-flex h-12 w-full min-w-[10rem] items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-soft hover:bg-primary-hover md:col-span-2 lg:col-span-3 2xl:col-span-1"
 					>
 						<Search className="size-4" />
 						Search
